@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K OpenGL Core/ES 上下文配置校验器，验证版本门槛(Core>=3.3 / ES>=3.0)、2 的幂 MSAA 采样与深度缓冲位宽(16/24/32)。",
+  "domain": "Core/ES 标志、版本号、MSAA 采样数(1/3/4)与深度位宽共 24 组上下文验证。",
+  "mutant": [
+    "    if !core::valid_msaa(req.samples) {",
+    "    if req.samples <= 0 || req.samples > 16 {"
+  ]
+}
