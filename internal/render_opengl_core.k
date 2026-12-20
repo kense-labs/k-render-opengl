@@ -1,4 +1,4 @@
-namespace core;
+namespace render_opengl_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace render_opengl;
 
 import std;
-import .internal.core;
+import .internal.render_opengl_core;
 
 struct GlContextSpec {
     is_es:      bool = false,
@@ -27,10 +27,10 @@ fn opengl_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn create_context(req: GlContextSpec&) -> GlContext {
-    if !core::valid_gl_ver(req.is_es, req.major, req.minor) {
+    if !render_opengl_core::valid_gl_ver(req.is_es, req.major, req.minor) {
         return GlContext { ok: false, rc: 1, .. };
     }
-    if !core::valid_msaa(req.samples) {
+    if !render_opengl_core::valid_msaa(req.samples) {
         return GlContext { ok: false, rc: 2, .. };
     }
     if req.depth_bits != 16 && req.depth_bits != 24 && req.depth_bits != 32 {
