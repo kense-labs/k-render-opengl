@@ -18,7 +18,7 @@ struct GlContext {
     samples:      i64  = 0,
 }
 
-fn opengl_diagnostic(rc: i64) -> const u8[:] {
+inline fn opengl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_gl_version"; }
     if rc == 2 { return "invalid_msaa_samples"; }
@@ -26,7 +26,7 @@ fn opengl_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn create_context(req: GlContextSpec&) -> GlContext {
+inline fn create_context(req: GlContextSpec&) -> GlContext {
     if !render_opengl_core::valid_gl_ver(req.is_es, req.major, req.minor) {
         return GlContext { ok: false, rc: 1, .. };
     }
